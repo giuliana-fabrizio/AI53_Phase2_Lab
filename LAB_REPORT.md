@@ -89,4 +89,12 @@ Fill each row from its own `summary.json`. Use the file from the CURRENT report 
 
 ### Question 5 · Explanation
 
-Answer:
+Answer: The CURRENT batch does not show data drift because its p-value (0.80796) is greater than the significance threshold (0.05). Its mean brightness (0.47574) is also very close to the reference mean (0.47244).
+
+The SHIFTED batch shows significant data drift because its p-value (1.69e-17) is much smaller than the threshold (0.05). Its mean brightness (0.16466) is significantly lower than the reference mean (0.47244).
+
+The Kolmogorov-Smirnov test compares the distributions of the input feature between the reference and current batches. A p-value below the threshold indicates a statistically significant difference between the distributions.
+
+This experiment demonstrates that monitoring input data is important because changes in image brightness can affect the data distribution received by the model.
+
+However, detecting data drift does not necessarily mean that model accuracy has decreased. Ground-truth labels are required to evaluate prediction accuracy and determine whether the model's performance has actually changed.
