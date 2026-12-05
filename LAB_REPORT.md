@@ -59,18 +59,20 @@ Checking the run on main after merging confirms that the integrated code on the 
 
 ### Checkpoint 4 · Evidence
 
-- Mode (`RENDER` or `LOCAL`):
-- Target URL:
-- Tested commit SHA:
-- Expected model version from Checkpoint 1:
-- Observed model version from `/ready` (`UNAVAILABLE` if it returned none):
-- Smoke check result (`PASS` or `FAIL`):
-- First error, if any:
-- Earlier Render attempt, if switching to local (URL if available and reason for switching):
+- Mode (`RENDER` or `LOCAL`): LOCAL
+- Target URL: http://127.0.0.1:8000
+- Tested commit SHA: `3d69729b274db5f46173075ca2ec6c18bc4314ec`
+- Expected model version from Checkpoint 1: `phase1-reference-v1`
+- Observed model version from `/ready`: `phase1-reference-v1`
+- Smoke check result: PASS
+- First error, if any: NONE
+- Earlier Render attempt, if switching to local: NONE (Render was not attempted; local staging was selected)
 
 ### Question 4 · Explanation
 
-Answer:
+Answer: No, I would not approve this deployment. Even if /health returns 200, an unexpected model version means that the deployment may be using the wrong model.
+
+I would first check the deployed commit SHA and verify that the correct ONNX model artifact is included in the deployment. I would also check the /ready response to confirm that the expected model version is loaded.
 
 ## Milestone 5 · Compare input distributions
 
