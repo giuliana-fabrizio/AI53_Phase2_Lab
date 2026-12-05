@@ -98,3 +98,21 @@ The Kolmogorov-Smirnov test compares the distributions of the input feature betw
 This experiment demonstrates that monitoring input data is important because changes in image brightness can affect the data distribution received by the model.
 
 However, detecting data drift does not necessarily mean that model accuracy has decreased. Ground-truth labels are required to evaluate prediction accuracy and determine whether the model's performance has actually changed.
+
+### Decision for CURRENT and SHIFTED
+
+For the CURRENT batch, I would choose MONITOR because no significant data drift was detected (p-value = 0.80796). The brightness distribution remains similar to the reference data, so I would continue monitoring incoming images.
+
+For the SHIFTED batch, I would choose REPAIR because significant brightness drift was detected (p-value = 1.69e-17). The images are much darker than the reference data. I would investigate the image acquisition conditions, particularly lighting and camera settings, and correct the issue before relying on these inputs.
+
+I would not immediately retrain the model because the detected drift concerns image brightness and does not prove that model accuracy has decreased.
+
+### Choosing between switching models and retraining
+
+If recent labeled images show lower accuracy after a repair, I would first investigate the cause of the performance decrease and evaluate the available alternative model using the same labeled validation dataset.
+
+If the alternative model performs better and meets the required performance criteria, I would switch to that model rather than immediately retraining.
+
+Before approving the switch, I would verify the model version, run the API tests and smoke checks in staging, and confirm that predictions are correct.
+
+If no available model meets the required performance criteria, I would consider retraining with representative, correctly labeled data and evaluate the new model before deployment.
