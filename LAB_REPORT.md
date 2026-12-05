@@ -13,7 +13,7 @@ At each milestone, copy the observed results under **Checkpoint**, then answer t
 
 ### Question 1 · Explanation
 
-Answer:
+Answer: The model version identifies the specific trained model used by the API. The Git SHA uniquely identifies a specific commit, representing an exact snapshot of the project's files and code.
 
 ## Milestone 2 · Serve predictions with FastAPI
 
@@ -22,9 +22,17 @@ Answer:
 - Final API test count after TODO 1:
 - Browser prediction JSON for `data/current/leaf-01.jpg` (`UNAVAILABLE` and the error shown if the page gives no prediction):
 
+```json
+{
+    "label": "angular_leaf_spot",
+    "confidence": 0.5016346573829651,
+    "model_version": "phase1-reference-v1"
+}
+```
+
 ### Question 2 · Explanation
 
-Answer:
+Answer: /health checks whether the API service is running, while /ready also checks whether the machine learning model has been successfully loaded. The model version is included in predictions to ensure traceability and identify which specific model generated the result.
 
 ## Milestone 3 · Run tests and build in GitHub Actions
 
@@ -43,7 +51,9 @@ For the two job statuses, use `PASS`, `FAIL`, `PENDING`, `SKIPPED`, `CANCELLED` 
 
 ### Question 3 · Explanation
 
-Answer:
+Answer: needs: tests ensures that the docker-build job only runs after the tests job has completed successfully. This prevents building a Docker image if the API tests fail.
+
+Checking the run on main after merging confirms that the integrated code on the main branch has been tested and that the CI pipeline works on the actual main branch.
 
 ## Milestone 4 · Verify a staging release
 
